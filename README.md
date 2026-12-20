@@ -138,7 +138,7 @@ payload = ulaw_encode(call)   # 8 kHz mu-law bytes; base64 it for a Twilio media
 
 More in [docs/PHONE.md](docs/PHONE.md).
 
-## Run it as a speech server (Dograh and other OpenAI-compatible clients)
+## Run it as a speech server (Dograh, LiveKit, Pipecat and other OpenAI-compatible clients)
 
 `serve.py` exposes Hurston-1 as an OpenAI-compatible `/v1/audio/speech` endpoint on your own GPU, so voice-agent
 platforms that take an OpenAI-style TTS URL with custom voice names can use it. With vLLM, audio starts streaming about 0.2 s after a request.
@@ -148,7 +148,11 @@ pip install -r requirements.txt -r requirements-serve.txt
 python serve.py        # http://0.0.0.0:8890/v1, voices at /v1/audio/voices (e.g. southern-female, nigerian-male)
 ```
 
-Setup for [Dograh](https://github.com/dograh-hq/dograh), voice names and limits: [docs/DOGRAH.md](docs/DOGRAH.md).
+Setup, voice names and limits for each voice-agent framework:
+
+- [Dograh](https://github.com/dograh-hq/dograh): [docs/DOGRAH.md](docs/DOGRAH.md)
+- [LiveKit Agents](https://github.com/livekit/agents): [docs/LIVEKIT.md](docs/LIVEKIT.md) (works with LiveKit's own OpenAI plugin)
+- [Pipecat](https://github.com/pipecat-ai/pipecat): [docs/PIPECAT.md](docs/PIPECAT.md) (uses [`examples/pipecat_hurston_tts.py`](examples/pipecat_hurston_tts.py))
 
 ## What people build with it
 
