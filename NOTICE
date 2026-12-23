@@ -9,3 +9,7 @@ Training data credits:
 - LibriTTS-R (Koizumi et al., 2023), CC BY 4.0
 - Mozilla Common Voice, CC0
 - Destined AI accented English corpus (not distributed)
+
+Demo recordings: the audio files in demo/, and the voices in them, are not covered by the Apache License 2.0.
+They are provided for listening only. Copyright 2026 Destined AI, all rights reserved. See https://destined.ai to make
+audio with Destined AI voices.

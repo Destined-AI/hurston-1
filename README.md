@@ -17,6 +17,10 @@ Hurston-1 is a fine-tune of [Maya1](https://huggingface.co/maya-research/maya1) 
 Nigerian, West African, East African, Southern African, alongside broader American English. It is the first open model
 in Destined AI's ClarityVoice family.
 
+**Need finished audio for commercial work?** Use [destined.ai](https://destined.ai). Paste a script, choose from 18 voices
+that stay consistent, and download WAV or MP3. The first 3 minutes are free, then it is $10 for 10 minutes. Paid audio is
+cleared for commercial use.
+
 This repository holds the inference code, examples, phone-mode notes and synthetic demo clips. The weights (3B
 parameters, 6.6 GB of safetensors) are on Hugging Face at [destined/hurston-1](https://huggingface.co/destined/hurston-1).
 
@@ -178,8 +182,8 @@ still the use we would point to first.
 - **Research.** Accent-fairness audits of speech systems, listening and perception studies, and benchmarks that cover
   voices most datasets leave out.
 
-**Not a fit yet:** one consistent brand voice across sessions (each call is a new voice; see Limitations), cloning a
-specific person, or anything safety-critical without a human listening first.
+**Not a fit:** one consistent brand voice across sessions (each call is a new voice; use [destined.ai](https://destined.ai) for that),
+cloning a specific person, or anything safety-critical without a human listening first.
 
 ## Evaluation
 
@@ -264,9 +268,9 @@ not included in this release; contact us about licensing it.
 
 ## Limitations
 
-- **No voice consistency across calls.** Each call is a fresh voice that fits the description. Long text is split
-  at sentence ends into chunks of about 40 words, so the voice can change between chunks. Consistent named voices are
-  planned for a later release.
+- **No voice consistency across calls.** In this open model, each call is a fresh voice that fits the description. Long
+  text is split at sentence ends into chunks of about 40 words, so the voice can change between chunks. For the same
+  voice every time, use [destined.ai](https://destined.ai).
 - Names, dates and amounts are the weakest content. Use `--check` and listen before you ship anything important.
 - The generic `African English accent` label is weaker (WER 0.26); use a specific region instead.
 - English only. No child voices.
@@ -283,7 +287,6 @@ Hurston-1 is the first step. What we are building toward:
 - **Telephony-native TTS.** A model that learns to *talk* like a person on a call, not just sound like the phone line:
   a call style distinct from reading style, with natural turn-taking, "mm-hm"s and call pacing, learned from our
   recordings of real people talking with full-duplex AI agents.
-- **Consistent voices.** The same named voice across every call and every sentence, for agents and brands.
 
 Follow [Destined AI on Hugging Face](https://huggingface.co/destined) for the next release.
 
@@ -294,6 +297,9 @@ synthetic. Audio in `demo/` is synthetic.
 
 ## Credits and licenses
 
+- **Demo recordings are not open source.** The recordings in `demo/`, and the voices in them, are not covered by the
+  Apache-2.0 license. They are for listening only. The 18 accent voices are available for your own audio at
+  [destined.ai](https://destined.ai).
 - Code in this repository and the model weights: Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The weights
   are derived from **Maya1** by Maya Research (Apache-2.0).
 - Audio codec: **SNAC** 24 kHz by Hubert Siuzdak (MIT), downloaded at run time. Phone mode uses ITU-T G.711 (public standard).
